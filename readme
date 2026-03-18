@@ -1,0 +1,32 @@
+Okey, I will write the thing that have not notice before.
+
+1.use Declarative(声明式，只关心结果) not Imprerative(命令式，所有细节自己把握，小心脑袋起火), which means you need write code with more PURPOSE instead of PROCESS;
+2.Keep return type same not multiply;
+    such as: return (f(x) < n and f(x)) or 0
+3.In python, function only will be used when it is been evaluation not when it is been created, which means the variable will be used at the time of evaluating which include environment diagram instead of creating that do not include environment diagram.
+4.Conditions that must be true before a function is called are referred to as preconditions; 
+5.Conditions that must apply after the function finishes are known as postconditions;
+6.One of the most important methodological advances to come out of software engineering is the strategy of top-down design or stepwise refinement, which consists of solving problems by starting with the problem as a whole;
+7.Do not try to break the ABSTRACT BARRIERS.Please, this can cause many problems that you would never think about;
+    ps. At just moment,I used a method which break the abstract barriers, it cause a problem leading me to create a infinite element list:
+        four = [1,[2,[3,[4,'empty']]]]
+        three = [1,[2,[3,'empty']]]
+        def extend_link(s, t):
+            # more detail, to cs61a linked-lists:http://www.composingprograms.com/pages/23-sequences.html#linked-lists
+            if rest(s) == 'empty':
+                s[1] = t  # this could lead the result as below shows, why?
+                return s  # use extend_link once the four will be [1, [2, [3, [4, three]]]]; if you use extend_link twice, the four will be [1, [2, [3, [4, [1, [2, [3, [...]]]]]]]]
+            """if s == 'empty':  # works well, why?
+                    return t"""
+            else:
+                return link(first(s), extend_link(rest(s), t))
+8.The mutation is not same as Rebinding.When you use the list or dict or set;
+    if you want to change the contexts of the list, that means you needn't constraint at the local frame:
+        a = [1, 2] -> a[0] = 4 -> a = [4, 2]  # Mutation
+    but if you rebinding the variable, you need constraint the variable at local frame:
+        def f():                                    def f():
+            a = 5                                       a = [1, 2]
+            def g():                                    def g():
+                nonlocal a                                  a[0] = 4  # Not Rebinding, just Mutation, do not need nonlocal keword
+                a = 6  # Rebinding, need keyword nonlocal   return g
+            return g

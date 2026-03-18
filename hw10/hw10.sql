@@ -1,0 +1,8 @@
+SHOW TABLES;
+SELECT * FROM timing;
+CREATE VIEW test_view AS (SELECT id,NAME,sex FROM tb_ts);
+SELECT * FROM test_view ORDER BY id ASC;
+SHOW TRIGGERS;
+
+
+	
